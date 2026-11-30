@@ -2,7 +2,7 @@
 
 给 Codex 一篇安全测评论文，再告诉它你正在做的研究决定，例如「设计中文误拒答评测时，部分拒答该怎样计分？」技能会用中文说明作者测了谁、用了哪些样本、由谁判分，以及结果能支持什么结论。关键数字附 PDF 物理页码和图表号，方便写综述或准备组会时回查。
 
-**2.4.0-cn** 支持按个人库编号或题名找论文，把不同论文的指标放进同一张对照表，也可以用关键图表做一道先答后核的自测。[XSTest 与 WAVES 实例](example.md)
+**2.4.0-cn** 支持按个人库编号或题名找论文，把不同论文的指标放进同一张对照表，也可以用关键图表做一道先答后核的自测。[WAVES 实战使用报告](example.md)
 
 ## 安装和使用
 
@@ -63,4 +63,4 @@ python -X utf8 scripts/check_evidence_card.py "evidence/waves-card.md" "run/page
 
 这条命令检查迁移示例卡中的 **3 条短引**是否出现在指定页。要核对完整复读的 **7 条短引**，把第二条命令的卡片路径改为 `evidence/waves-reread/card.md`。再次提取时使用新的 JSON 路径，并将该路径传给核验脚本。
 
-见[实测过程与结果](example.md)和[循环账本](loop-ledger.md)。
+完整命令与输出见[复读记录](evidence/waves-reread/transcript.md)，早期三条短引的迁移测试见[循环账本](loop-ledger.md)。
