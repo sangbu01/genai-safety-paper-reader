@@ -1,6 +1,6 @@
 # Guided Reading Route：三遍阅读路线
 
-目标：帮助博士新生知道“先读什么、后读什么、哪些暂时可以跳过”。
+精读生成式人工智能安全测评论文时，沿着同一个安全问题读三遍：先明确风险和对象，再重建测评方法，最后判断结果能支持什么结论。
 
 ## 第一遍：主线阅读
 
@@ -16,7 +16,8 @@
 
 输出：
 
-- 研究问题
+- 被测模型、系统、裁判或防护机制
+- 目标安全属性、风险场景与可观察的成功或失败事件
 - 核心贡献
 - 最关键证据
 - 是否值得进入第二遍
@@ -31,7 +32,7 @@
 - Benchmark：Construction + Protocol + Metrics + Main Results
 - Taxonomy：Scope + Category Formation + Evidence Mapping
 - Empirical Study：Research Design + Variables + Statistics
-- 安全评测：评测假设、样本、指标、主要证据和结论范围
+- 安全评测重点核对评测假设、样本、参照标签、裁判和指标。记录判定一次失效的单位、阈值和分母。
 
 ## 第三遍：批判与研究延伸
 
