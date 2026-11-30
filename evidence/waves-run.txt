@@ -1,0 +1,25 @@
+WAVES actual run | 2026-11-30 14:27:07 +08:00
+Working directory: isolated copy with scripts/ and run/
+
+PS> python -X utf8 --version
+Python 3.13.9
+[exit=0 elapsed_ms=31]
+
+PS> Get-FileHash 86_WAVES_2401.08573.pdf -Algorithm SHA256
+2B504CA5A8AC7C56B889274F374CA048F86D7DDCA663D887252D22CB79AB0B0B
+
+PS> python -X utf8 scripts/extract_pdf_pages.py 86_WAVES_2401.08573.pdf run/pages.json
+PDF 共 37 页，37 页有可提取文本。已生成 run\pages.json
+[exit=0 elapsed_ms=842]
+
+PS> python -X utf8 scripts/check_evidence_card.py run/card-draft.md run/pages.json
+PDF 页数 37，证据行 3，通过 2，失败 1
+核验失败：第 11 行的原文证据未在物理页 2 找到
+[exit=1 elapsed_ms=77]
+
+Draft used the compact TPR notation from the historical note. The retry uses the PDF text spacing.
+
+PS> python -X utf8 scripts/check_evidence_card.py run/card.md run/pages.json
+PDF 页数 37，证据行 3，通过 3，失败 0
+[exit=0 elapsed_ms=76]
+

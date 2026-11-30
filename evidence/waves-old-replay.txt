@@ -1,0 +1,29 @@
+WAVES 旧流程回放 | 2026-11-30，UTC+08:00
+运行者 Codex 独立子代理
+开始 14:31:41.1107558
+结束 14:32:04.2807515
+墙钟耗时 23.170 秒
+
+从首次读取旧笔记相关行前开始，到确认三个观察在 PDF 的物理页并记录结束时间为止。包含检索、终端返回和判读时间，文件定位与日志整理另计。使用旧笔记、原 PDF、通用命令和临时查询。
+
+输入
+$oldNote = <论文根目录>\论文精读笔记\86_WAVES_精读笔记.md
+$oldPdf  = <论文根目录>\13_AIGC_Detection_Watermarking\86_WAVES_2401.08573.pdf
+$replayFolder = <临时工作目录>
+
+命令摘录，按实际执行顺序
+> $replayStart = [DateTimeOffset]::UtcNow
+> rg -n -m 10 '5[, ]?000|八[个项种]|8\s*[个项种]|固定.{0,5}FPR|低\s*FPR' $oldNote
+> pdftotext -enc UTF-8 -layout $oldPdf (Join-Path $replayFolder 'paper.txt')
+> [临时 Python 查询，按换页符切分页文本并查找关键词] | python -X utf8 - (Join-Path $replayFolder 'paper.txt')
+> rg -n -m 8 '双轴|双维|二维|质量.{0,20}检测|检测.{0,20}质量' $oldNote
+> [临时 Python 查询，核对物理第 18、21、20 页的上下文] | python -X utf8 - (Join-Path $replayFolder 'paper.txt')
+> $replayEnd = [DateTimeOffset]::UtcNow
+> '{0:F3} 秒' -f ($replayEnd - $replayStart).TotalSeconds
+23.170 秒
+
+结果
+PDF 第 18 页核对三套非水印参考集各 5000 张图像及提示词。
+PDF 第 21 页核对八项图像质量指标。
+PDF 第 20 页核对图像质量与固定 0.1% 误报率下的检出表现联合评估。
+首次关键词搜索匹配到表格和其他位置的 5000，通过上下文确认了分母。

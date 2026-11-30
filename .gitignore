@@ -1,0 +1,8 @@
+# 本地归档与试跑输出
+/_local/
+/run/
+
+# Python 环境与缓存
+/.venv/
+__pycache__/
+*.py[cod]
