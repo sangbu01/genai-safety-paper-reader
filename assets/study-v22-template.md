@@ -1,20 +1,30 @@
-# Study Sheet
+# 学习单
 
-## Terminology
+## 术语
 
-## Misconception Ledger
+## 易混概念
 
-| Potential misconception | Correct interpretation | Why it matters | Mastery |
+| 容易混淆的概念 | 准确解释 | 对结论的影响 | 掌握程度 |
 |---|---|---|---|
 
-## Active Recall
-1. 
-2. 
-3. 
-4. 
-5. 
+## 可选自测：先答后核
 
-## Mastery Status
+选一张与研究问题有关的图或表，写下图表号和 PDF 物理页码。只出一道依赖该图表才能作答的问题，例如固定相同的误报率后，哪组的检出率更高？
+
+图表与页码：
+
+题目：
+
+我的答案（由读者填写）：
+
+<details>
+<summary>作答后展开核对</summary>
+
+参考答案及依据（写明读取的坐标、单元格或图注，以及结论成立的条件）：
+
+</details>
+
+## 掌握程度
 - 已掌握：
 - 基本掌握：
 - 模糊：

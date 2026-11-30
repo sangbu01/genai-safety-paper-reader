@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""创建 GenAI Safety Paper Reader v2.2 的简化论文工作区。"""
+"""创建个人论文精读工作区。"""
 from pathlib import Path
 import argparse, re, shutil
+import json
 
 
 def slugify(text: str) -> str:
@@ -10,7 +11,7 @@ def slugify(text: str) -> str:
 
 
 def main():
-    p = argparse.ArgumentParser(description="创建 v2.2 Measurement Validity 论文工作区")
+    p = argparse.ArgumentParser(description="创建论文精读工作区")
     p.add_argument("title")
     p.add_argument("--year", default="YYYY")
     p.add_argument("--author", default="Author")
@@ -40,12 +41,11 @@ def main():
 
     meta = target/"paper.yaml"
     txt = meta.read_text(encoding="utf-8")
-    txt = txt.replace('title: ""', f'title: "{a.title}"', 1)
-    txt = txt.replace('authors: ""', f'authors: "{a.author}"', 1)
-    txt = txt.replace('year: ""', f'year: "{a.year}"', 1)
+    for key, value in (("title", a.title), ("authors", a.author), ("year", a.year)):
+        txt = txt.replace(f'{key}: ""', f'{key}: {json.dumps(value, ensure_ascii=False)}', 1)
     txt = txt.replace('mode: deep', f'mode: {a.mode}', 1)
     meta.write_text(txt, encoding="utf-8")
-    print(f"已创建 v2.2 论文工作区：{target}")
+    print(f"已创建论文工作区：{target}")
 
 if __name__ == "__main__":
     main()
